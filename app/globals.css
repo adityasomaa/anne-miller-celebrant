@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  /* Anne Miller: the navy ink of her AM monogram on warm ivory, with the soft lavender of her
+     site's tiles and the awards' gold as the one warm accent. Token names follow the template:
+     night/coal/steel are backgrounds, bone is text. */
+  --color-night: #f7f4ef;
+  --color-coal: #efebe4;
+  --color-steel: #e6e6ef;
+  --color-bone: #2c2e47;
+  --color-ash: #6e6f86;
+  --color-rule: rgb(44 46 71 / 0.13);
+  --color-aqua: #6c709a;
+  --color-aqua-deep: #4b4f78;
+  --color-sun: #b48d55;
+
+  --color-ink: #2c2e47;
+  --color-paper: #ffffff;
+  --color-cream: #f7f4ef;
+  --color-sand: #ecebf3;
+  --color-butter: #e4e5f0;
+  --color-seal: #4b4f78;
+  --color-muted: #6e6f86;
+  --color-line: rgb(44 46 71 / 0.14);
+
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-tag: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-bone);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-night);
+}
+
+::selection {
+  background: var(--color-butter);
+  color: var(--color-ink);
+}
+
+/* Native scrolling on touch / small screens keeps momentum feel */
+html:not(.lenis) {
+  scroll-behavior: auto;
+}
+
+/* Hide everything behind the curtain until the first open */
+html.is-loading body {
+  overflow: hidden;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* Headings in Playfair Display: the high-contrast serif closest to the lettering of her logo */
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  font-family: var(--font-tag);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-aqua);
+}
